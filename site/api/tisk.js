@@ -1,4 +1,4 @@
-import { json, chyba, chranene, zkontroluj } from "../lib/spolecne.js";
+import { json, chyba, telo, chranene, zkontroluj } from "../lib/spolecne.js";
 import { mezipamet } from "../lib/pamet.js";
 
 // Tisk z mobilu přes počítač v hospodě. Úloha žije jen 60 vteřin, aby se nic nevytisklo pozdě a samo.
@@ -14,7 +14,7 @@ export const GET = chranene(async (req) => {
 
 // Mobil pošle { jidelak }, počítač potvrdí { hotovo: id }.
 export const POST = chranene(async (req) => {
-  const { jidelak, hotovo, kusu = 1 } = await req.json(), c = await mezipamet();
+  const { jidelak, hotovo, kusu = 1 } = await telo(req), c = await mezipamet();
   if (hotovo) {
     const u = await c.get(KLIC);
     if (u?.id === hotovo) await c.set(KLIC, { ...u, jidelak: null, stav: "vytisteno" }, { ttl: ZIVOT });

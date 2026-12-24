@@ -1,8 +1,10 @@
-import { SEKCE, json, chyba, chranene, katalog } from "../lib/spolecne.js";
+import { SEKCE, json, chyba, telo, chranene, katalog, platnyDen } from "../lib/spolecne.js";
 import { cti } from "../lib/uloziste.js";
+import { mezipamet } from "../lib/pamet.js";
 
 export const config = { maxDuration: 60 };
 const MODEL = "deepseek-v4.1-flash";
+const AI_ZA_HODINU = 60; // hospoda čte pár papírků denně; víc by znamenalo, že klíč má někdo cizí
 const DNY = ["neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"];
 const dnes = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Prague" });
 const posun = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -48,11 +50,18 @@ Každé jídlo je jedna položka, pořadí zachovej.
 Odpověz jen tímhle JSON.`;
 }
 
+// Řádek opravovaného jídeláku jde do zadání pro AI, takže má stejné meze jako uložené jídlo. Název a cena můžou ještě chybět.
+const spatnyRadek = (j) => !j || !SEKCE.includes(j.sekce) || typeof j.nazev !== "string" || j.nazev.length > 160
+  || (j.gram != null && (typeof j.gram !== "string" || j.gram.length > 12)) || (j.cena != null && !Number.isInteger(j.cena));
+
 export const POST = chranene(async (req) => {
-  const { obrazek, text, stavajici } = await req.json();
+  const { obrazek, text, stavajici } = await telo(req);
   const jeFoto = typeof obrazek === "string";
   if (jeFoto ? !/^data:image\/jpeg;base64,/.test(obrazek) || obrazek.length > 4e6 : typeof text !== "string" || !text.trim() || text.length > 8000) return chyba("Tohle neumím přečíst.", 400);
-  if (stavajici && (!Array.isArray(stavajici) || stavajici.length > 160)) return chyba("Tohle neumím přečíst.", 400);
+  if (stavajici && (!Array.isArray(stavajici) || stavajici.length > 160 || stavajici.some(spatnyRadek))) return chyba("Tohle neumím přečíst.", 400);
+  const c = await mezipamet(), hodina = "ai-" + Math.floor(Date.now() / 36e5), pocet = (await c.get(hodina) || 0) + 1;
+  if (pocet > AI_ZA_HODINU) return chyba("Čtení bylo za poslední hodinu moc. Zkus to později, nebo jídla napiš ručně.", 429);
+  await c.set(hodina, pocet, { ttl: 3600 });
   const jidla = katalog(await cti("stav.json"));
   let vysledek;
   try {
@@ -70,7 +79,7 @@ export const POST = chranene(async (req) => {
     console.error("precti:", e.message);
     return chyba("Nepovedlo se to přečíst. Zkus to znovu, nebo jídla napiš ručně.", 502);
   }
-  let datum = /^\d{4}-\d\d-\d\d$/.test(vysledek.datum || "") ? vysledek.datum : null;
+  let datum = platnyDen(vysledek.datum) ? vysledek.datum : null;
   // Pojistka: „zítra 24.“, když zítra není 24. -> radši se zeptáme.
   const zitra = jeFoto ? null : text.match(/\bz[ií]tra\b(?:\D{0,12}(\d{1,2})\.)?/i);
   if (zitra && (datum !== posun(dnes(), 1) || (zitra[1] && +zitra[1] !== +datum.slice(8)))) datum = null;

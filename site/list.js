@@ -1,6 +1,8 @@
 // Vykreslí jídelní lístek a přizpůsobí písmo a mezery počtu jídel.
 export const SEKCE = { polevky: "Polévky", hlavni: "Hlavní jídla", minutky: "Minutová jídla", prilohy: "Přílohy a deserty" };
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Klíč, který se smí vložit do souboru .bat: bez mezer, uvozovek a znaků, které příkazový řádek spouští.
+export const bezpecnyKlic = (k) => /^[\w!#$()*+,\-./:;=?@[\]{}~]{1,200}$/.test(k);
 export const datumCesky = (iso) => iso.split("-").reverse().map(Number).join(".");
 const text = (s) => esc(s).replace(/\s*(\([\d,\s]+\))/g, " <small>$1</small>");
 

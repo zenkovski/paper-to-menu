@@ -68,6 +68,7 @@ The restaurant's version is protected by a secret key that works like a password
 
 - **Checked on the server.** Every request for menus, photos, printing or AI reading needs the key. Without it the server answers 401. See [`site/lib/spolecne.js`](site/lib/spolecne.js).
 - **Kept out of logs.** The key sits in the part of the link after `#`, which browsers do not send when they load the page.
+- **Capped AI use.** At most 60 readings an hour, so a leaked key cannot run up the bill.
 - **Private storage.** Menus and photos are in a private store, not at public addresses.
 - **No secrets in the code.** The access key and the AI key are environment variables on the server.
 - **Known limit.** Everyone shares one key. If the QR code gets into the wrong hands, the key has to be changed.

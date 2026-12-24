@@ -1,4 +1,4 @@
-import { SEKCE, esc, datumCesky, vykresli } from "/list.js";
+import { SEKCE, esc, bezpecnyKlic, datumCesky, vykresli } from "/list.js";
 import { txt, jazyk, prepniJazyk } from "/jazyk.js";
 
 const app = document.getElementById("app"), tisk = document.getElementById("tisk");
@@ -6,12 +6,12 @@ const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let stav = null, u = null, minule = null; // stav = uložené, u = rozdělaný jídelák, minule = krok zpět
 let naDomu = false, mikrofonPovolen = false;
 
-// Klíč je v odkazu z QR kódu (#k=...). Zařízení si ho zapamatuje.
+// Klíč je v odkazu z QR kódu (#k=...). Zařízení si ho zapamatuje, až když ho server uzná: cizí odkaz tak nepřepíše dobrý klíč.
 const odkaz = new URLSearchParams(location.hash.slice(1)), zOdkazu = odkaz.get("k");
 const TISKARNA = odkaz.has("tisk"); // tenhle počítač tiskne, co pošlou z mobilu
 const NASTAVIT = odkaz.has("tiskarna") || location.pathname === "/tisk"; // adresa /tisk: jednorázové zapnutí tisku na počítači v hospodě, v appce na to není tlačítko
 addEventListener("hashchange", () => location.reload());
-if (zOdkazu) try { localStorage.setItem("klic", zOdkazu); } catch {}
+const zapamatujKlic = () => { if (zOdkazu) try { localStorage.setItem("klic", zOdkazu); } catch {} };
 const klic = zOdkazu || (() => { try { return localStorage.getItem("klic") || ""; } catch { return ""; } })();
 
 const iso = (posun = 0) => { const d = new Date(); d.setDate(d.getDate() + posun); return d.toLocaleDateString("sv-SE"); };
@@ -46,6 +46,7 @@ async function nacti(hlaska) {
   try {
     stav = await api("jidelak");
     if (stav.demo) { [demo, schema] = await Promise.all([import("/demo.js"), import("/stavba.js")]); stav = demo.pripravUkazku(stav); if (!localStorage.getItem("jazyk")) prepniJazyk(/^(cs|sk)/.test(navigator.language) ? "cs" : "en"); ukazListu(); }
+    else zapamatujKlic();
     await domu(hlaska);
   }
   catch (e) {
@@ -176,8 +177,11 @@ async function hlidejTisk() {
 }
 
 // Soubor ke stažení vytvoří na ploše ikonu, zapne ji po startu počítače a rovnou ji otevře. Jídelák z ní umí tisknout sám bez ptaní.
-function nastaveniTisku() {
+async function nastaveniTisku() {
   if (!klic) return obraz(`<h1>Zapnout tisk z mobilu</h1><div class="stav zle" role=alert>Tenhle prohlížeč jídelák ještě nezná. Otevři tuhle adresu v prohlížeči, ze kterého máš aplikaci Jídelák.</div>`);
+  // Klíč se vloží do souboru, který si člověk spustí. Proto ho musí nejdřív uznat server a nesmí v něm být nic jako příkaz.
+  try { if (!bezpecnyKlic(klic)) throw new Error("Odkaz není v pořádku. Načti QR kód z kuchyně."); await api("tisk?stav=1"); zapamatujKlic(); }
+  catch (e) { return obraz(`<h1>Zapnout tisk z mobilu</h1><div class="stav zle" role=alert>${esc(e.message)}</div>`); }
   const url = `${location.origin}/#tisk=1&k=${klic}`;
   const bat = String.raw`@echo off
 title Jidelak - nastaveni tisku
