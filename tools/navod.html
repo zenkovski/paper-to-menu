@@ -1,0 +1,53 @@
+<!doctype html><html lang=cs><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:210mm;height:297mm;padding:9mm 11mm 9mm;font:12pt/1.3 Arial,sans-serif;color:#111;background:#fff;display:flex;flex-direction:column;gap:4.5mm}
+h1{font-size:28pt;line-height:1.1}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:6mm;flex:1}
+.dva>div{display:flex;flex-direction:column}
+.dva>div+div{border-left:.5mm solid #999;padding-left:6mm}
+.dva>div:first-child{padding-right:0}
+h2{font-size:20pt;color:#111;margin-bottom:3mm}
+ol{list-style:none;counter-reset:n;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+li{counter-increment:n;position:relative;padding-left:13mm;min-height:10mm}
+li::before{content:counter(n);position:absolute;left:0;top:0;width:9.5mm;height:9.5mm;border-radius:50%;background:#111;color:#fff;font:bold 16pt/9.5mm Arial;text-align:center}
+.b{display:block;border:.6mm solid #111;color:#111;border-radius:2mm;font-weight:bold;font-size:14pt;text-align:center;padding:2mm 1mm;margin:0 0 1mm;background:#fff}
+.p{background:#111;color:#fff}
+.r{display:flex;gap:2mm}.r .b{flex:1}.r .s{flex:0 0 11mm}
+.t{font-weight:bold;font-size:14pt}
+.k{border:.7mm solid #111;border-radius:3mm;padding:3mm 5mm}
+.k h3{font-size:15pt;margin-bottom:1mm}.k p{margin-top:.6mm}
+.nebo{align-self:center;font-weight:bold}
+.rot{border-top:.5mm solid #999;padding-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm;align-items:center}
+.rot h2{margin-bottom:1.5mm}.rot p+p{margin-top:1.5mm}
+.j{display:flex;align-items:center;gap:3mm;border:.4mm solid #777;border-radius:2mm;padding:1.7mm 3mm;margin-bottom:1.3mm}
+.j i{width:5.5mm;height:5.5mm;border:.5mm solid #666;border-radius:1mm;flex:none;font:bold 13pt/4.6mm Arial;text-align:center;color:#fff}
+.j b{font-weight:700}.j span{flex:1}.j.a{background:#ececec;border-color:#111;font-weight:bold}.j.a i{background:#111;border-color:#111}
+</style>
+<h1>Jídelák: jak na to</h1>
+<div class=dva><div><h2>Na mobilu</h2><ol>
+<li><p class=t>Namiř foťák na QR kód.</p><p>Klepni na odkaz, který se ukáže. Tím se v mobilu otevře jídelák.</p>
+<li><span class=b>Nový jídelák</span><p>Klepni sem.</p>
+<li><div class=r><span class="b p">Fotka</span><span class=nebo>nebo</span><span class="b p">Říct nahlas</span></div><p><b>Fotka:</b> vyfoť papírek s jídly.<br><b>Říct nahlas:</b> řekni jídla a ceny.</p>
+<li><p class=t>Zkontroluj jídla a ceny.</p><p>Když se to zeptá na den, vyber ho.</p>
+<li><span class="b p">Hotovo, uložit</span><p>Dole na obrazovce.</p>
+<li><span class="b p">Vytisknout</span><p>Papír vyjede v hospodě.</p>
+</ol></div><div><h2>Na počítači</h2><ol>
+<li><p class=t>Otevři ikonu Jidelak.</p><p>Je na ploše.</p>
+<li><span class=b>Přidat nebo upravit</span><p>Klikni sem.</p>
+<li><div class=r><span class="b p">Dnes</span><span class="b p">Zítra</span></div><p>Vyber den. Když se to nezeptá, změň ho šipkami u data.</p>
+<li><div class=r><span class=b>Pryč</span><span class=b>Přidat jídlo</span></div><p>Uprav jídla a ceny. Šipka u jídla ukáže všechna jídla.</p>
+<li><span class="b p">Hotovo, uložit</span><p>Dole na obrazovce.</p>
+<li><span class="b p">Vytisknout</span><p>Papír vyjede z tiskárny.</p>
+</ol></div></div>
+<div class=rot><div><h2>Rotace jídel</h2>
+<p>To je seznam všech jídel, která vaříte. Nemusíš nic psát. Jen <b>naklikneš</b>, co dnes bude.</p>
+<p><b>Na mobilu:</b> Nový jídelák, pak Vybrat z rotace jídel.</p><p><b>Na počítači:</b> Rotace jídel.</p></div>
+<div><div class="j a"><i>✓</i><span>Segedínský guláš, knedlík</span><b>169 Kč</b></div>
+<div class=j><i></i><span>Houbové rizoto, sýr</span><b>145 Kč</b></div>
+<div class="j a"><i>✓</i><span>Krůtí steak, zelenina</span><b>198 Kč</b></div>
+<span class="b p" style="margin:0">Udělat jídelák (2)</span></div></div>
+<div class=k><h3>Když něco nejde</h3>
+<p><b>Mobil píše, že se počítač neozval:</b> zapni ho a otevři na něm ikonu Jidelak.</p>
+<p><b>Papír nevyjel:</b> podívej se, jestli je tiskárna zapnutá a má papír.</p>
+<p><b>Když se spleteš:</b> dej Zrušit a začni znovu.</p></div>
+</html>

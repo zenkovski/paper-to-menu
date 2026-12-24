@@ -1,0 +1,9 @@
+{
+  "name": "paper-to-menu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env tools/dev.mjs",
+    "test": "node --test test/api.test.mjs test/demo.test.mjs"
+  }
+}

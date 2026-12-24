@@ -1,0 +1,8 @@
+[
+  {"akce": "pridat", "cislo": null, "radek": "Hrachová polévka 45", "sekce": "polevky", "nazev": "Hrachová polévka s krutony", "gram": "300ml", "cena": 45, "overit": true},
+  {"akce": "pridat", "cislo": null, "radek": "Svíčková, H.K. 189", "sekce": "hlavni", "nazev": "Svíčková na smetaně, houskový knedlík", "gram": "150g", "cena": 189, "overit": true},
+  {"akce": "pridat", "cislo": null, "radek": "Rajská, těstoviny 165", "sekce": "hlavni", "nazev": "Rajská omáčka, hovězí maso, těstoviny", "gram": "150g", "cena": 165, "overit": true},
+  {"akce": "pridat", "cislo": null, "radek": "Vepř. pečeně, zelí, B.K. 175", "sekce": "hlavni", "nazev": "Vepřová pečeně, dušené zelí, bramborový knedlík", "gram": "150g", "cena": 175, "overit": false},
+  {"akce": "pridat", "cislo": null, "radek": "Houbové rizoto 145", "sekce": "hlavni", "nazev": "Houbové rizoto, sýr", "gram": "350g", "cena": 145, "overit": false},
+  {"akce": "pridat", "cislo": null, "radek": "Pečená kachna, červené zelí 239", "sekce": "hlavni", "nazev": "Pečená kachna, červené zelí", "gram": "150g", "cena": 239, "overit": true}
+]

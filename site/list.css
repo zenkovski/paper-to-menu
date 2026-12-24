@@ -1,0 +1,30 @@
+/* Samotný jídelní lístek A4. */
+.a4{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;font-size:12pt;color:#000;text-align:left}
+.a4 *{margin:0;padding:0;box-sizing:border-box}
+.a4 .bg{position:absolute;width:210mm;height:297mm}
+.a4 time{position:absolute;top:38.5mm;width:210mm;text-align:center;font-weight:bold;font-size:15pt}
+.a4 .sl{position:absolute;top:48mm;height:194mm;width:94.5mm;--gap:1.5mm;overflow:hidden}
+.a4 .s0{left:6mm}.a4 .s1{left:110mm}
+.a4 h2{line-height:0;margin-bottom:1.5mm}.a4 h2 img{height:9.8mm;margin-left:-.5mm}
+.a4 section+section{margin-top:calc(var(--gap) + 3mm)}
+.a4 .r{display:flex;margin-bottom:var(--gap);line-height:1.2}
+.a4 .g{width:3em;flex:none;color:#111}.a4 .t{flex:1;min-width:0}
+.a4 .hl{display:flex;align-items:flex-end}.a4 .n,.a4 .c{font-weight:bold}
+.a4 .n{flex:1;min-width:0;position:relative;isolation:isolate;overflow-wrap:anywhere}
+.a4 .n::after{content:" . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";position:absolute;z-index:-1;right:0;bottom:.1em;width:calc(100% - 1em);height:1.2em;overflow:hidden;direction:rtl;white-space:nowrap;font-size:.62em;font-weight:normal;color:#333}
+.a4 .n span{background:#fff;padding-right:1.2mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.a4 em{font-style:normal;font-weight:normal;color:#000}
+.a4 .r.dva em,.a4 .r:not(.dva) .pod{display:none}
+.a4 .c{padding-left:1.2mm;font-size:1.08em;line-height:1.11;white-space:nowrap}
+.a4 .pod{color:#000;padding-right:12mm}
+.a4 small{font-size:.72em;font-weight:normal;color:#222;white-space:nowrap}
+.a4 ul{position:absolute;right:7mm;top:246mm;width:56mm;height:46mm;display:flex;flex-direction:column;justify-content:center;list-style:none;font-size:11pt;font-weight:bold;line-height:1.25;text-align:center}
+.a4 li{padding:2.6mm 1mm;border-top:.5mm solid #d9992b}.a4 li:last-child{border-bottom:.5mm solid #d9992b}
+.a4 ul:has(li:nth-child(3)){font-size:9pt}.a4 li:nth-last-child(n+3),.a4 li:nth-last-child(n+3)~li{padding:1.2mm 0}
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}
+  body>*:not(#tisk){display:none!important}
+  #tisk{display:block!important;height:296.5mm;overflow:hidden}
+  .a4{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
