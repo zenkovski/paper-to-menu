@@ -86,6 +86,10 @@ The demo is the same app with `DEMO=1`. It is open to everyone, so it is locked 
 
 The handwritten note in the demo is a generated picture.
 
+## How it was built
+
+The first version was made for the restaurant and this public copy came later, so git shows only the end. The story and the decisions are in [HISTORY.md](HISTORY.md).
+
 ## Run it
 
 You need Node 22.
